@@ -1,4 +1,662 @@
-/* If you're feeling fancy you can add interactivity 
-    to your site with Javascript */
+// data
+const poi = [
+  {
+    id: 1,
+    title: "Amici Italian Café",
+    icon: "cafe",
+    buildingId: "3",
+    type: "savor",
+    position: "6.6 0 -7.1",
+  },
+  {
+    id: 2,
+    title: "Woodstone Bakery & Café",
+    icon: "cafe",
+    buildingId: "2",
+    type: "savor",
+    position: "0.1 0 -7.1",
+  },
+  {
+    id: 3,
+    title: "Honeysuckle Gelato",
+    icon: "cafe",
+    buildingId: "7",
+    type: "savor",
+    position: "-4.2 0 -4.0",
+  },
+  {
+    id: 4,
+    title: "Sensu Sushi Restaurant and Bar",
+    icon: "cafe",
+    buildingId: "7",
+    type: "savor",
+    position: "-3.1 0 -4.3",
+  },
+  {
+    id: 5,
+    title: "Prologue Dining & Drinks",
+    icon: "cafe",
+    buildingId: "4",
+    type: "savor",
+    position: "10.6 0 -3.0",
+  },
+  {
+    id: 6,
+    title: "Oliver's Twist Bar & View",
+    icon: "cafe",
+    buildingId: "4",
+    type: "savor",
+    position: "10.5 0 -3.5",
+  },
+  {
+    id: 7,
+    title: "Enzo",
+    icon: "cafe",
+    buildingId: "7",
+    type: "savor",
+    position: "4.9 0 -4.0",
+  },
+  {
+    id: 8,
+    title: "CT Cantina & Taqueria",
+    icon: "cafe",
+    buildingId: "2",
+    type: "savor",
+    position: "5.0 0 -7.3",
+  },
+  {
+    id: 9,
+    title: "Hero",
+    icon: "cafe",
+    buildingId: "5",
+    type: "savor",
+    position: "-9.7 0 -2.8",
+  },
+  {
+    id: 10,
+    title: "The Funky Shack Mercantile and Flower Market",
+    icon: "shop",
+    buildingId: "2",
+    type: "shop",
+    position: "2 0 -7",
+  },
+  {
+    id: 11,
+    title: "Native Collective",
+    icon: "shop",
+    buildingId: "7",
+    type: "shop",
+    position: "1 0 -1.3",
+  },
+  {
+    id: 12,
+    title: "Edwin Jarvis",
+    icon: "shop",
+    buildingId: "6",
+    type: "shop",
+    position: "6.5 0 -14.9",
+  },
+  {
+    id: 13,
+    title: "Archer Paper Goods",
+    icon: "shop",
+    buildingId: "7",
+    type: "shop",
+    position: "0.4 0 -1.3",
+  },
+  {
+    id: 14,
+    title: "Leyland Blue",
+    icon: "shop",
+    buildingId: "3",
+    type: "shop",
+    position: "7.3 0 -7.1",
+  },
+  {
+    id: 15,
+    title: "180 Pure Home",
+    icon: "shop",
+    buildingId: "2",
+    type: "shop",
+    position: "1.4 0 -7.0",
+  },
+  {
+    id: 16,
+    title: "Pet Wants",
+    icon: "shop",
+    buildingId: "3",
+    type: "shop",
+    position: "6.9 0 -7.1",
+  },
+  {
+    id: 17,
+    title: "Nourish + Bloom Market",
+    icon: "shop",
+    buildingId: "7",
+    type: "shop",
+    position: "0.7 0 -1.7",
+  },
+  {
+    id: 18,
+    title: "Roam at Trilith",
+    icon: "shop",
+    buildingId: "5",
+    type: "shop",
+    position: "-11.7 0 -3.8",
+  },
+  {
+    id: 19,
+    title: "Fairway Social Trilith",
+    icon: "toilet",
+    buildingId: "2",
+    type: "connect",
+    position: "-3.2 0 -7.6",
+  },
+  {
+    id: 20,
+    title: "Passion City Church Trilith",
+    icon: "toilet",
+    buildingId: "1",
+    type: "connect",
+    position: "-42.9 0 3.5",
+  },
+  {
+    id: 21,
+    title: "Trilith Guesthouse",
+    icon: "toilet",
+    buildingId: "4",
+    type: "connect",
+    position: "10.9 0 -2.3",
+  },
+];
 
-console.log("Hello, world!");
+// register AFRAME components
+AFRAME.registerComponent("hover-control", {
+  schema: {
+    relatedPoiIds: { default: [] },
+    activeColor: { default: "#C9FF00" },
+  },
+  init() {
+    this.onMouseEnter = this.onMouseEnter.bind(this);
+    this.onMouseLeave = this.onMouseLeave.bind(this);
+    this.onModelLoaded = this.onModelLoaded.bind(this);
+
+    const { relatedPoiIds } = this.data;
+
+    this.relatedPoi = relatedPoiIds.map((id) => document.getElementById(id));
+    this.alpha = 0.1;
+
+    const mesh = this.el.getObject3D("mesh");
+    if (mesh) {
+      this.onModelLoaded();
+    } else {
+      this.el.addEventListener("model-loaded", this.onModelLoaded);
+    }
+  },
+  remove() {
+    this.el.removeEventListener("model-loaded", this.onModelLoaded);
+    this.el.removeEventListener("mouseenter", this.onMouseEnter);
+    this.el.removeEventListener("mouseleave", this.onMouseLeave);
+  },
+  tick() {
+    if (
+      this.materialToPaint &&
+      this.fromColor &&
+      this.toColor &&
+      this.alpha < 1
+    ) {
+      this.materialToPaint.color.lerpColors(
+        this.fromColor,
+        this.toColor,
+        this.alpha
+      );
+      this.alpha += 0.1;
+    }
+  },
+  toggleRelatedPoi(show = true) {
+    this.relatedPoi.forEach((item) => {
+      if (item) {
+        item.style.opacity = show ? "1" : "0";
+        item.style.visibility = show ? "visible" : "hidden";
+      }
+    });
+  },
+  onMouseEnter() {
+    clearTimeout(this.timeoutId);
+
+    if (this.alpha >= 1) this.alpha = 0.1;
+    this.fromColor = this.materialToPaint.color.clone();
+    this.toColor = new THREE.Color(this.data.activeColor);
+    this.toggleRelatedPoi();
+  },
+  onMouseLeave() {
+    this.timeoutId = setTimeout(() => {
+      if (this.alpha >= 1) this.alpha = 0.1;
+      this.fromColor = this.materialToPaint.color.clone();
+      this.toColor = this.initialColor;
+      this.toggleRelatedPoi(false);
+    }, 1000);
+  },
+  onModelLoaded() {
+    const mesh = this.el.getObject3D("mesh");
+    if (!mesh) return;
+    mesh.traverse((node) => {
+      if (!node.isMesh) return;
+
+      const material = node.material;
+
+      if (material && material.name.includes("color")) {
+        this.materialToPaint = material;
+        this.initialColor = this.materialToPaint.color.clone();
+      }
+    });
+
+    if (this.materialToPaint) {
+      this.el.addEventListener("mouseenter", this.onMouseEnter);
+      this.el.addEventListener("mouseleave", this.onMouseLeave);
+    }
+  },
+});
+
+AFRAME.registerComponent("move-poi", {
+  schema: {
+    targetId: { default: "" },
+    hidden: { default: true },
+  },
+  init() {
+    const { targetId } = this.data;
+
+    this.targetEl = document.getElementById(targetId);
+    if (!this.targetEl) {
+      throw new Error(`[move-poi] Couldn't find el with id '${targetId}'`);
+    }
+
+    this.canvasEl = this.el.sceneEl.renderer.domElement;
+    this.camera = this.el.sceneEl.camera;
+    this.worldPosition = new THREE.Vector3();
+  },
+  tick() {
+    this.el.object3D.getWorldPosition(this.worldPosition);
+
+    const screenPosition = this.worldPosition.clone().project(this.camera);
+
+    const x = ((screenPosition.x + 1) / 2) * this.canvasEl.clientWidth;
+    const y = ((-screenPosition.y + 1) / 2) * this.canvasEl.clientHeight;
+
+    this.targetEl.style.transform = `translate(${x}px, ${y}px)`;
+  },
+});
+
+AFRAME.registerComponent("move-to-target", {
+  schema: {
+    targetId: { default: "" },
+    debug: { default: false },
+    target: { default: { x: 2, y: 0, z: 1 } },
+    initialPosition: { default: { x: 2, y: 5, z: 6 } },
+  },
+  init() {
+    const { targetId } = this.data;
+
+    this.targetEl = document.getElementById(targetId);
+    if (!this.targetEl) {
+      throw new Error(
+        `[move-to-target] Couldn't find el with id '${targetId}'`
+      );
+    }
+
+    this.scene = this.el.sceneEl.object3D;
+    this.camera = this.el.getObject3D("camera");
+    this.targetPosition = new THREE.Vector3();
+    this.targetEl.object3D.getWorldPosition(this.targetPosition);
+
+    const curve = this.buildCurve(
+      this.camera.position,
+      this.targetPosition,
+      1,
+      1
+    );
+
+    this.el.pause();
+    this.moveCamera({ path: curve, target: this.targetPosition });
+  },
+  remove() {
+    this.moveCameraToDefault();
+  },
+  buildCurve(startPos, endPos, offsetY = 0, radius = 0) {
+    const { debug } = this.data;
+    const startPoint = new THREE.Vector3(startPos.x, startPos.y, startPos.z);
+    const v1 = this.getControlPoint(startPos, endPos, 1);
+    const endPoint = new THREE.Vector3(endPos.x, endPos.y + offsetY, endPos.z);
+
+    const ort = new THREE.Vector2(
+      startPos.x - endPoint.x,
+      startPos.z - endPoint.z
+    );
+
+    ort.divideScalar(ort.length());
+
+    endPoint.set(
+      endPoint.x + ort.x * radius,
+      endPoint.y,
+      endPoint.z + ort.y * radius
+    );
+
+    const curve = new THREE.QuadraticBezierCurve3(startPoint, v1, endPoint);
+
+    if (debug) {
+      const points = curve.getPoints(30);
+      const geometry = new THREE.BufferGeometry().setFromPoints(points);
+      const curveObject = new THREE.Line(
+        geometry,
+        new THREE.LineBasicMaterial({
+          color: 0xff0000,
+          transparent: true,
+          opacity: 1,
+        })
+      );
+      curveObject.name = "debug_line";
+      this.scene.add(curveObject);
+    }
+
+    return curve;
+  },
+  moveCamera({ path, target, onComplete }) {
+    const self = this;
+    const curveLength = path.getLength();
+    const proxy = { value: 0 };
+    const q1 = new THREE.Quaternion().copy(self.camera.quaternion);
+    const endPos = path.getPointAt(1);
+    const tempObject = new THREE.Object3D();
+    tempObject.position.copy(self.camera.position);
+    tempObject.quaternion.copy(self.camera.quaternion);
+    self.camera.position.copy(endPos);
+    self.camera.lookAt(target);
+    const q2_precalc = new THREE.Quaternion().copy(self.camera.quaternion);
+    self.camera.position.copy(tempObject.position);
+    self.camera.quaternion.copy(tempObject.quaternion);
+
+    this.tween && this.tween.kill();
+    this.tween = gsap.to(proxy, {
+      duration: curveLength / 2,
+      value: 1,
+      ease: Power1.easeInOut,
+      onUpdate: function (camera) {
+        const pos = path.getPointAt(proxy.value);
+        camera.position.copy(pos);
+        self.camera.lookAt(target);
+        const q2_onupdate = new THREE.Quaternion().copy(self.camera.quaternion);
+        const q2 = new THREE.Quaternion().copy(q2_precalc);
+        q2.slerp(q2_onupdate, proxy.value * proxy.value * proxy.value);
+
+        camera.quaternion.slerpQuaternions(q1, q2, proxy.value);
+      },
+      onUpdateParams: [self.camera],
+      onComplete,
+    });
+  },
+  moveCameraToDefault() {
+    const { target, initialPosition } = this.data;
+
+    const curve = this.buildCurve(this.camera.position, initialPosition);
+
+    this.moveCamera({
+      path: curve,
+      target: new THREE.Vector3(target.x, target.y, target.z),
+      onComplete: () => {
+        this.el.play();
+      },
+    });
+  },
+  shortestAngle(start, end) {
+    return Math.atan2(Math.sin(end - start), Math.cos(end - start));
+  },
+  getControlPoint(start, end, factor) {
+    const startSpherical = new THREE.Spherical().setFromVector3(start);
+    const endSpherical = new THREE.Spherical().setFromVector3(end);
+    const midRadius = (startSpherical.radius + endSpherical.radius) / 2;
+    const midPhi =
+      startSpherical.phi +
+      this.shortestAngle(endSpherical.phi, startSpherical.phi) / 2;
+    const midTheta = (startSpherical.theta + endSpherical.theta) / 2;
+    const midSpherical = new THREE.Spherical(midRadius, midPhi, midTheta);
+    midSpherical.radius *= factor;
+    return new THREE.Vector3().setFromSpherical(midSpherical);
+  },
+});
+
+class MapController {
+  static async loadTweakpane() {
+    const { Pane } = await import(
+      "https://unpkg.com/tweakpane@4.0.5/dist/tweakpane.min.js"
+    );
+    return Pane;
+  }
+
+  static waitForComponentInit(el, name, callback) {
+    if (el.components[name]) {
+      callback();
+    } else {
+      el.addEventListener("componentinitialized", ({ detail }) => {
+        if (detail.name === name) {
+          callback();
+        }
+      });
+    }
+  }
+
+  _options = {
+    cameraEl: document.getElementById("camera"),
+    mapEl: document.getElementById("map"),
+    // container for 2D POI
+    poiWrapper: document.getElementById("poi-wrapper"),
+    hemisphereLightEl: document.getElementById("hemisphere-light"),
+    directionalLightEl: document.getElementById("directional-light"),
+    poi: [],
+    prefix: "",
+    debug: false,
+    onClickPoi: undefined,
+  };
+  _poiElems = [];
+  _debugPanel;
+  _poiFolder;
+  _hemLightFolder;
+  _dirLightFolder;
+  _showPoiAnchors = false;
+
+  constructor(options = {}) {
+    Object.assign(this._options, options);
+  }
+
+  async init() {
+    if (this._options.debug) {
+      const Pane = await MapController.loadTweakpane();
+      this._debugPanel = new Pane({ title: "Settings", expanded: false });
+      this._poiFolder = this._debugPanel.addFolder({
+        title: "POI",
+        expanded: false,
+      });
+      const b = this._poiFolder.addBinding(this, "_showPoiAnchors");
+      b.on("change", ({ value }) => {
+        this._showPoiAnchors = value;
+        const poiAnchors = document.querySelectorAll(
+          `[id^=${this._options.prefix}poi-anchor-]`
+        );
+        poiAnchors.forEach((item) =>
+          item.setAttribute("visible", `${this._showPoiAnchors}`)
+        );
+      });
+      this._hemLightFolder = this._debugPanel.addFolder({
+        title: "Hemisphere Light",
+        expanded: false,
+      });
+      this._dirLightFolder = this._debugPanel.addFolder({
+        title: "Directional Light",
+        expanded: false,
+      });
+    }
+    this._renderBuildings();
+    this._renderPoi();
+    this._configureLights();
+  }
+
+  filterPoiByType(type) {
+    if (type === "all") {
+      this._poiElems.forEach((item) => (item.style.display = ""));
+    } else {
+      this._poiElems.forEach((item) => {
+        item.style.display = item.dataset.type === type ? "" : "none";
+      });
+    }
+  }
+
+  moveCameraToDefault() {
+    this._options.cameraEl.removeAttribute("move-to-target");
+  }
+
+  _renderBuildings() {
+    const buildingIds = Array.from(
+      new Set(this._options.poi.map(({ buildingId }) => buildingId))
+    );
+    buildingIds.forEach((id) => {
+      const relatedPoiIds = poi
+        .filter(({ buildingId }) => buildingId === id)
+        .map(({ id }) => id);
+
+      this._options.mapEl.insertAdjacentHTML(
+        "beforeend",
+        `<a-entity 
+					id="${this._options.prefix}building-${id}" 
+					class="cantap" 
+					gltf-model="#${this._options.prefix}building-asset-${id}" 
+					hover-control="relatedPoiIds: ${relatedPoiIds
+            .map((id) => `${this._options.prefix}poi-${id}`)
+            .join(", ")};"
+				></a-entity>`
+      );
+    });
+  }
+
+  _renderPoi() {
+    const domParser = new DOMParser();
+    this._options.poi.forEach((item) => {
+      const { id, title, position, type } = item;
+      const poiEl = domParser
+        .parseFromString(
+          `<div 
+					id="${this._options.prefix}poi-${id}" 
+					class="poi" 
+					data-label="#${id}"
+					data-type="${type}"
+				></div>`,
+          "text/html"
+        )
+        .getElementById(`${this._options.prefix}poi-${id}`);
+      this._poiElems.push(poiEl);
+
+      poiEl.addEventListener("wheel", (event) => {
+        event.preventDefault();
+      });
+
+      poiEl.addEventListener("click", () => {
+        this._options.cameraEl.setAttribute("move-to-target", {
+          targetId: `${this._options.prefix}poi-anchor-${id}`,
+          debug: this._options.debug,
+        });
+        this._options.onClickPoi && this._options.onClickPoi(item);
+      });
+      this._options.poiWrapper.append(poiEl);
+
+      this._options.mapEl.insertAdjacentHTML(
+        "beforeend",
+        `<a-cylinder 
+					id="${this._options.prefix}poi-anchor-${id}" 
+					position="${position}" 
+					class="cantap" 
+					height="5" 
+					radius="0.1" 
+					color="red"
+					visible="${this._showPoiAnchors}"
+					move-poi="targetId: ${this._options.prefix}poi-${id};"
+				></a-cylinder>`
+      );
+
+      if (this._options.debug) {
+        const folder = this._poiFolder.addFolder({ title, expanded: false });
+        const poiAnchorEl = document.getElementById(
+          `${this._options.prefix}poi-anchor-${id}`
+        );
+        MapController.waitForComponentInit(poiAnchorEl, "position", () => {
+          folder.addBinding(poiAnchorEl.object3D, "position", { step: 0.1 });
+        });
+      }
+    });
+  }
+
+  _configureLights() {
+    MapController.waitForComponentInit(
+      this._options.directionalLightEl,
+      "light",
+      () => {
+        const light = this._options.directionalLightEl.getObject3D("light");
+        light.shadow.normalBias = 0.035;
+      }
+    );
+
+    if (this._options.debug) {
+      this._hemLightFolder.addBinding(
+        this._options.hemisphereLightEl.object3D,
+        "position",
+        { step: 0.1 }
+      );
+      this._dirLightFolder.addBinding(
+        this._options.directionalLightEl.object3D,
+        "position",
+        { step: 0.1 }
+      );
+
+      MapController.waitForComponentInit(
+        this._options.hemisphereLightEl,
+        "light",
+        () => {
+          const light = this._options.hemisphereLightEl.getObject3D("light");
+          this._hemLightFolder.addBinding(light, "intensity", { step: 0.1 });
+        }
+      );
+
+      MapController.waitForComponentInit(
+        this._options.directionalLightEl,
+        "light",
+        () => {
+          const light = this._options.directionalLightEl.getObject3D("light");
+          this._dirLightFolder.addBinding(light, "intensity", { step: 0.1 });
+
+          const shadowFolder = this._dirLightFolder.addFolder({
+            title: "Shadow",
+            expanded: false,
+          });
+          shadowFolder.addBinding(light.shadow, "intensity", { step: 0.1 });
+          shadowFolder.addBinding(light.shadow, "radius", { step: 0.1 });
+          shadowFolder.addBinding(light.shadow, "bias", { step: 0.00001 });
+          shadowFolder.addBinding(light.shadow, "normalBias", { step: 0.001 }); // 0.035
+        }
+      );
+    }
+  }
+}
+
+const mapController = new MapController({
+  poi,
+  debug: window.location.hash === "#debug",
+  onClickPoi: (item) => console.log(item),
+});
+mapController.init();
+
+const poiFilter = document.getElementById("poi-filter");
+poiFilter.addEventListener("change", (event) => {
+  mapController.filterPoiByType(event.target.value);
+});
+
+const resetBtn = document.getElementById("reset-btn");
+resetBtn.addEventListener("click", () => {
+  mapController.moveCameraToDefault();
+});

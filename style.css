@@ -1,25 +1,77 @@
-/* a minimalist set of CSS resets */
-
-/* default to border-box */
-html {
-  box-sizing: border-box;
-  font-size: 16px;
-}
-
-*, *:before, *:after {
-  box-sizing: inherit;
-}
-
-/* adjust typography defaults */
 body {
-  margin: 1rem;
-  font-family: sans-serif;
-  line-height: 1.5;
+  margin: 0;
+  min-width: 320px;
+  min-height: 100vh;
+  font-family: system-ui, Avenir, Helvetica, Arial, sans-serif;
 }
 
-/* images and videos max out at full width */
-img,
-video {
-  height: auto;
-  max-width: 100%;
+.map {
+}
+.map__wrapper {
+  position: relative;
+}
+.map a-scene {
+  aspect-ratio: 1921 / 871;
+}
+.map__poi-wrapper {
+  position: absolute;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.poi {
+  position: absolute;
+  left: -4px;
+  top: -4px;
+  width: 8px;
+  height: 8px;
+  border-radius: 50%;
+  background-color: #131643;
+  opacity: 0;
+  visibility: hidden;
+  cursor: pointer;
+  pointer-events: auto;
+  transition-property: opacity, visibility, background-color;
+  transition-duration: 0.3s;
+}
+
+.poi::before,
+.poi::after {
+  content: "";
+  position: absolute;
+  left: 50%;
+  background-color: inherit;
+  translate: -50% 0;
+  transition-property: background-color;
+  transition-duration: inherit;
+}
+
+.poi::before {
+  width: 2px;
+  height: 35px;
+  bottom: 100%;
+}
+
+.poi::after {
+  content: attr(data-label);
+  position: absolute;
+  bottom: calc(100% + 35px);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  width: 30px;
+  height: 30px;
+  border-radius: 30px;
+  color: white;
+  font-size: 12px;
+}
+
+@media (hover: hover) {
+  .poi:hover {
+    z-index: 1;
+    background-color: #3135d1;
+    opacity: 1 !important;
+    visibility: visible !important;
+  }
 }
