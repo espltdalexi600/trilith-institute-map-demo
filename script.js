@@ -521,18 +521,32 @@ class MapController {
           materialFolder.addBinding(materials[key], "color", {
             color: { type: "float" },
           });
+          materialFolder.addBinding(materials[key], "emissive", {
+            color: { type: "float" },
+          });
 
-          if (event.target.id === "building-3" && key.includes("color")) {
+          if (event.target.id.includes("building") && key.includes("color")) {
+            console.log(materials[key]);
+            
             const options = {
-              activeColor: { r: 0.788235294117647, b: 1, g: 0 },
+              activeColor: { r: 0.79, g: 1, b: 0 },
             };
             materialFolder
               .addBinding(options, "activeColor", {
                 color: { type: "float" },
               })
-              .on("change", (event) => {
-                console.log(event)
-                console.log(new THREE.Color().setRGB(event.value).getHexString());
+              .on("change", ({ value }) => {
+                const color = new THREE.Color().setRGB(
+                  value.r,
+                  value.b,
+                  value.g
+                );
+                document
+                  .getElementById(event.target.id)
+                  ?.setAttribute(
+                    "hover-control",
+                    `activeColor: #${color.getHexString()};`
+                  );
               });
           }
         });
