@@ -505,22 +505,19 @@ class MapController {
 
         event.detail.model.traverse((node) => {
           if (!node.isMesh) return;
+          if (materials.hasOwnProperty(node.material.name)) return;
           
-          if (ma)
+          materials[node.material.name] = node.material;
+          
+          const folder = this._materialsFolder.addFolder({
+            title: node.material.name,
+            expanded: false,
+          });
+          folder.addBinding(node.material, "color", {
+            color: { type: "float" },
+          });
 
           materials[node.material.name] = node.material;
-        });
-      });
-
-      console.log(materials);
-
-      Object.keys(materials).forEach((key) => {
-        const folder = this._materialsFolder.addFolder({
-          title: key,
-          expanded: false,
-        });
-        folder.addBinding(materials[key], "color", {
-          color: { type: "float" },
         });
       });
     }
