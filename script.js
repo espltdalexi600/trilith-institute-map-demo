@@ -475,16 +475,17 @@ class MapController {
         title: "POI",
         expanded: false,
       });
-      const b = this._poiFolder.addBinding(this, "_showPoiAnchors");
-      b.on("change", ({ value }) => {
-        this._showPoiAnchors = value;
-        const poiAnchors = document.querySelectorAll(
-          `[id^=${this._options.prefix}poi-anchor-]`
-        );
-        poiAnchors.forEach((item) =>
-          item.setAttribute("visible", `${this._showPoiAnchors}`)
-        );
-      });
+      this._poiFolder
+        .addBinding(this, "_showPoiAnchors")
+        .on("change", ({ value }) => {
+          this._showPoiAnchors = value;
+          const poiAnchors = document.querySelectorAll(
+            `[id^=${this._options.prefix}poi-anchor-]`
+          );
+          poiAnchors.forEach((item) =>
+            item.setAttribute("visible", `${this._showPoiAnchors}`)
+          );
+        });
       this._hemLightFolder = this._debugPanel.addFolder({
         title: "Hemisphere Light",
         expanded: false,
@@ -507,18 +508,21 @@ class MapController {
           materials[node.material.name] = node.material;
         });
 
-        if (event.target === this._options.mapEl) {
-          const map
-          
-          const folder = this._materialsFolder.addFolder({
-            title: node.material.name,
-            expanded: false,
-          });
-          
-          folder.addBinding(node.material, "color", {
-            color: { type: "float" },
-          });
-        }
+        const modelFolder = this._materialsFolder.addFolder({
+          title: event.target.id,
+          expanded: false,
+        });
+
+        Object.keys(materials).forEach((key) => {
+          modelFolder
+            .addFolder({
+              title: key,
+              expanded: false,
+            })
+            .addBinding(materials[key], "color", {
+              color: { type: "float" },
+            });
+        });
       });
     }
     this._renderBuildings();
