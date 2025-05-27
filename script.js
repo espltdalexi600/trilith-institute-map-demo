@@ -691,11 +691,27 @@ class MapController {
           shadowFolder.addBinding(light.shadow, "radius", { step: 0.1 });
           shadowFolder.addBinding(light.shadow, "bias", { step: 0.00001 });
           shadowFolder.addBinding(light.shadow, "normalBias", { step: 0.001 });
-          shadowFolder.addBinding(light.shadow.camera, "bottom", { step: 1 });
-          shadowFolder.addBinding(light.shadow.camera, "far", { step: 1 });
-          shadowFolder.addBinding(light.shadow.camera, "left", { step: 1 });
-          shadowFolder.addBinding(light.shadow.camera, "right", { step: 1 });
-          
+          shadowFolder
+            .addBinding(light.shadow.camera, "bottom", { step: 1 })
+            .on("change", () => {
+              light.shadow.camera.updateProjectionMatrix();
+            });
+          shadowFolder
+            .addBinding(light.shadow.camera, "far", { step: 1 })
+            .on("change", () => {
+              light.shadow.camera.updateProjectionMatrix();
+            });
+          shadowFolder
+            .addBinding(light.shadow.camera, "left", { step: 1 })
+            .on("change", () => {
+              light.shadow.camera.updateProjectionMatrix();
+            });
+          shadowFolder
+            .addBinding(light.shadow.camera, "right", { step: 1 })
+            .on("change", () => {
+              light.shadow.camera.updateProjectionMatrix();
+            });
+
           console.log(light);
         }
       );
