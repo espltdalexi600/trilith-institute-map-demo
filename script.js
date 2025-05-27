@@ -175,7 +175,7 @@ AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
     activeColor: { default: "#C9FF00" },
-    activeEmissive: { default: "#000000" },
+    activeEmissive: { default: "#290e59" },
   },
   init() {
     this.onMouseEnter = this.onMouseEnter.bind(this);
@@ -695,7 +695,8 @@ class MapController {
       "light",
       () => {
         const light = this._options.directionalLightEl.getObject3D("light");
-        light.shadow.normalBias = 0.035;
+        light.shadow.normalBias = 0.035;        
+        light.shadow.intensity = 1.5;
       }
     );
 
@@ -777,8 +778,6 @@ class MapController {
             .on("change", () => {
               light.shadow.camera.updateProjectionMatrix();
             });
-
-          console.log(light);
         }
       );
     }
