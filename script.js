@@ -174,8 +174,9 @@ const poi = [
 AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
-    activeColor: { default: "#C9FF00" },
-    activeEmissive: { default: "#290e59" },
+    activeColor: { default: { r: 0.79, g: 1, b: 0 } },
+    // activeEmissive: { default: { r: 0.16, g: 0.05, b: 0.35 } },
+    activeEmissive: { default: { r: 0, g: 0, b: 0 } },
   },
   init() {
     this.onMouseEnter = this.onMouseEnter.bind(this);
@@ -229,14 +230,18 @@ AFRAME.registerComponent("hover-control", {
   },
   onMouseEnter() {
     clearTimeout(this.timeoutId);
+    
+    const {activeColor, activeEmissive} = this.data;
 
     if (this.alpha >= 1) this.alpha = 0.1;
     this.fromColor = this.materialToPaint.color.clone();
-    this.toColor = new THREE.Color(this.data.activeColor);
+    this.toColor = new THREE.Color(activeColor.r, activeColor.g, activeColor.b);
 
     this.fromEmissive = this.materialToPaint.emissive.clone();
-    this.toEmissive = new THREE.Color(this.data.activeEmissive);
+    this.toEmissive = new THREE.Color(activeEmissive.r, activeEmissive.g, activeEmissive.b);
 
+    console.log(this.toColor, this.toEmissive)
+    
     this.toggleRelatedPoi();
   },
   onMouseLeave() {
@@ -548,7 +553,7 @@ class MapController {
           if (event.target.id.includes("building") && key.includes("color")) {
             const options = {
               activeColor: { r: 0.79, g: 1, b: 0 },
-              emissive: { r: 0.16, g: 0.05, b: 0.35 },
+              activeEmissive: { r: 0.16, g: 0.05, b: 0.35 },
             };
 
             materialFolder
@@ -565,12 +570,12 @@ class MapController {
                   .getElementById(event.target.id)
                   ?.setAttribute(
                     "hover-control",
-                    `activeColor: #${color.getHexString()};`
+                    `activeColor: ${color.r};`
                   );
               });
 
             materialFolder
-              .addBinding(options, "emissive", {
+              .addBinding(options, "activeEmissive", {
                 color: { type: "float" },
               })
               .on("change", ({ value }) => {
