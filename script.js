@@ -493,6 +493,11 @@ class MapController {
         title: "Directional Light",
         expanded: false,
       });
+      
+      this._options.mapEl.addEventListener('model-loaded', (event) => {
+        if (event.target !== this._options.mapEl) return;
+        console.log(event);
+      })
     }
     this._renderBuildings();
     this._renderPoi();
@@ -626,8 +631,6 @@ class MapController {
           this._hemLightFolder.addBinding(light, "groundColor", {
             color: { type: "float" },
           });
-
-          console.log(light);
         }
       );
 
