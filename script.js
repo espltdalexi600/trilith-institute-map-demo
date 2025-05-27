@@ -634,22 +634,29 @@ class MapController {
     );
 
     if (this._options.debug) {
-      this._hemLightFolder.addBinding(
-        this._options.hemisphereLightEl.object3D,
+      MapController.waitForComponentInit(
+        this._options.hemisphereLightEl,
         "position",
-        { step: 0.1 }
+        () => {
+          this._hemLightFolder.addBinding(
+            this._options.hemisphereLightEl.object3D,
+            "position",
+            { step: 0.1 }
+          );
+        }
       );
-      // this._dirLightFolder.addBinding(
-      //   this._options.directionalLightEl.object3D,
-      //   "position",
-      //   { step: 0.1 }
-      // );
-      
-      MapController.waitForComponentInit(this._options.directionalLightEl, 'position', () => {
-        this._options.directionalLightEl.object3D,
+
+      MapController.waitForComponentInit(
+        this._options.directionalLightEl,
         "position",
-        { step: 0.1 }
-      });
+        () => {
+          this._dirLightFolder.addBinding(
+            this._options.directionalLightEl.object3D,
+            "position",
+            { step: 0.1 }
+          );
+        }
+      );
 
       MapController.waitForComponentInit(
         this._options.hemisphereLightEl,
@@ -683,7 +690,13 @@ class MapController {
           shadowFolder.addBinding(light.shadow, "intensity", { step: 0.1 });
           shadowFolder.addBinding(light.shadow, "radius", { step: 0.1 });
           shadowFolder.addBinding(light.shadow, "bias", { step: 0.00001 });
-          shadowFolder.addBinding(light.shadow, "normalBias", { step: 0.001 }); // 0.035
+          shadowFolder.addBinding(light.shadow, "normalBias", { step: 0.001 });
+          shadowFolder.addBinding(light.shadow.camera, "bottom", { step: 1 });
+          shadowFolder.addBinding(light.shadow.camera, "far", { step: 1 });
+          shadowFolder.addBinding(light.shadow.camera, "left", { step: 1 });
+          shadowFolder.addBinding(light.shadow.camera, "right", { step: 1 });
+          
+          console.log(light);
         }
       );
     }
