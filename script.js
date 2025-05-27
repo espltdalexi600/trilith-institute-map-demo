@@ -548,7 +548,7 @@ class MapController {
           if (event.target.id.includes("building") && key.includes("color")) {
             const options = {
               activeColor: { r: 0.79, g: 1, b: 0 },
-              emissive: { r: 0, g: 0, b: 0 },
+              emissive: { r: 0.16, g: 0.05, b: 0.35 },
             };
 
             materialFolder
