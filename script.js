@@ -514,14 +514,26 @@ class MapController {
         });
 
         Object.keys(materials).forEach((key) => {
-          modelFolder
-            .addFolder({
-              title: key,
-              expanded: false,
-            })
-            .addBinding(materials[key], "color", {
-              color: { type: "float" },
-            });
+          const materialFolder = modelFolder.addFolder({
+            title: key,
+            expanded: false,
+          });
+          materialFolder.addBinding(materials[key], "color", {
+            color: { type: "float" },
+          });
+
+          if (event.target.id === "building-3" && key.includes("color")) {
+            const options = {
+              activeColor: { r: 1, b: 1, g: 1 },
+            };
+            materialFolder
+              .addBinding(options, "activeColor", {
+                color: { type: "float" },
+              })
+              .on("change", (event) => {
+                console.log(event);
+              });
+          }
         });
       });
     }
