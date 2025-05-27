@@ -212,8 +212,8 @@ AFRAME.registerComponent("hover-control", {
         this.alpha
       );
       this.materialToPaint.emissive.lerpColors(
-        this.fromEmmisive,
-        this.toEmmisive,
+        this.fromEmissive,
+        this.toEmissive,
         this.alpha
       );
       this.alpha += 0.1;
@@ -233,22 +233,22 @@ AFRAME.registerComponent("hover-control", {
     if (this.alpha >= 1) this.alpha = 0.1;
     this.fromColor = this.materialToPaint.color.clone();
     this.toColor = new THREE.Color(this.data.activeColor);
-    
-    this.fromEmmisive = this.materialToPaint.emissive.clone();
-    this.toEmmisive = new THREE.Color(this.data.activeEmmisive);
-    
+
+    this.fromEmissive = this.materialToPaint.emissive.clone();
+    this.toEmissive = new THREE.Color(this.data.activeEmissive);
+
     this.toggleRelatedPoi();
   },
   onMouseLeave() {
     this.timeoutId = setTimeout(() => {
       if (this.alpha >= 1) this.alpha = 0.1;
-      
+
       this.fromColor = this.materialToPaint.color.clone();
       this.toColor = this.initialColor;
-      
-      this.fromEmmisive = this.materialToPaint.emissive.clone();
-      this.toEmmisive = this.initialEmmisive;
-      
+
+      this.fromEmissive = this.materialToPaint.emissive.clone();
+      this.toEmissive = this.initialEmissive;
+
       this.toggleRelatedPoi(false);
     }, 1000);
   },
@@ -263,7 +263,7 @@ AFRAME.registerComponent("hover-control", {
       if (material && material.name.includes("color")) {
         this.materialToPaint = material;
         this.initialColor = this.materialToPaint.color.clone();
-        this.initialEmmisive = this.materialToPaint.emissive.clone();
+        this.initialEmissive = this.materialToPaint.emissive.clone();
       }
     });
 
@@ -514,16 +514,23 @@ class MapController {
         title: "Materials",
         expanded: false,
       });
+    }
 
-      this._options.mapEl.addEventListener("model-loaded", (event) => {
-        const materials = {};
+    this._options.mapEl.addEventListener("model-loaded", (event) => {
+      const materials = {};
 
-        event.detail.model.traverse((node) => {
-          if (!node.isMesh) return;
+      event.detail.model.traverse((node) => {
+        if (!node.isMesh) return;
 
-          materials[node.material.name] = node.material;
-        });
+        materials[node.material.name] = node.material;
+      });
+      
+      // set defaults
+      id (materials['water']) materials['water'].color = new THREE.Color('#3dbd99');
+      // materials['green 1']?.color = new THREE.Color('#92e6ce');
+      // materials['white']?.color = new THREE.Color('#c3bdb0');
 
+      if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
           title: event.target.id,
           expanded: false,
@@ -539,13 +546,11 @@ class MapController {
           });
 
           if (event.target.id.includes("building") && key.includes("color")) {
-            console.log(materials[key]);
-            
             const options = {
               activeColor: { r: 0.79, g: 1, b: 0 },
               emissive: { r: 0, g: 0, b: 0 },
             };
-            
+
             materialFolder
               .addBinding(options, "activeColor", {
                 color: { type: "float" },
@@ -563,7 +568,7 @@ class MapController {
                     `activeColor: #${color.getHexString()};`
                   );
               });
-            
+
             materialFolder
               .addBinding(options, "emissive", {
                 color: { type: "float" },
@@ -583,8 +588,9 @@ class MapController {
               });
           }
         });
-      });
-    }
+      }
+    });
+
     this._renderBuildings();
     this._renderPoi();
     this._configureLights();
