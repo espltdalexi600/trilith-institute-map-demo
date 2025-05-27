@@ -174,9 +174,8 @@ const poi = [
 AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
-    activeColor: { default: { r: 0.79, g: 1, b: 0 } },
-    // activeEmissive: { default: { r: 0.16, g: 0.05, b: 0.35 } },
-    activeEmissive: { default: { r: 0, g: 0, b: 0 } },
+    activeColor: { default: [0.79, 1, 0] },
+    activeEmissive: { default: [0.79, 0.05, 0.35] },
   },
   init() {
     this.onMouseEnter = this.onMouseEnter.bind(this);
@@ -235,10 +234,10 @@ AFRAME.registerComponent("hover-control", {
 
     if (this.alpha >= 1) this.alpha = 0.1;
     this.fromColor = this.materialToPaint.color.clone();
-    this.toColor = new THREE.Color(activeColor.r, activeColor.g, activeColor.b);
+    this.toColor = new THREE.Color(activeColor[0], activeColor[1], activeColor[2]);
 
     this.fromEmissive = this.materialToPaint.emissive.clone();
-    this.toEmissive = new THREE.Color(activeEmissive.r, activeEmissive.g, activeEmissive.b);
+    this.toEmissive = new THREE.Color(activeEmissive[0], activeEmissive[1], activeEmissive[2]);
 
     console.log(this.toColor, this.toEmissive)
     
@@ -561,16 +560,11 @@ class MapController {
                 color: { type: "float" },
               })
               .on("change", ({ value }) => {
-                const color = new THREE.Color().setRGB(
-                  value.r,
-                  value.b,
-                  value.g
-                );
                 document
                   .getElementById(event.target.id)
                   ?.setAttribute(
                     "hover-control",
-                    `activeColor: ${color.r};`
+                    `activeColor: ${value.r}, ${value.g}, ${value.b};`
                   );
               });
 
@@ -579,16 +573,11 @@ class MapController {
                 color: { type: "float" },
               })
               .on("change", ({ value }) => {
-                const color = new THREE.Color().setRGB(
-                  value.r,
-                  value.b,
-                  value.g
-                );
                 document
                   .getElementById(event.target.id)
                   ?.setAttribute(
                     "hover-control",
-                    `activeEmissive: #${color.getHexString()};`
+                    `activeEmissive: ${value.r}, ${value.g}, ${value.b};`
                   );
               });
           }
