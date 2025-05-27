@@ -175,7 +175,7 @@ AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
     activeColor: { default: [0.79, 1, 0] },
-    activeEmissive: { default: [0.79, 0.05, 0.35] },
+    activeEmissive: { default: [0.79, 1, 0] },
   },
   init() {
     this.onMouseEnter = this.onMouseEnter.bind(this);
@@ -238,8 +238,6 @@ AFRAME.registerComponent("hover-control", {
 
     this.fromEmissive = this.materialToPaint.emissive.clone();
     this.toEmissive = new THREE.Color(activeEmissive[0], activeEmissive[1], activeEmissive[2]);
-
-    console.log(this.toColor, this.toEmissive)
     
     this.toggleRelatedPoi();
   },
@@ -552,7 +550,7 @@ class MapController {
           if (event.target.id.includes("building") && key.includes("color")) {
             const options = {
               activeColor: { r: 0.79, g: 1, b: 0 },
-              activeEmissive: { r: 0.16, g: 0.05, b: 0.35 },
+              activeEmissive: { r: 0.79, g: 1, b: 0 },
             };
 
             materialFolder
