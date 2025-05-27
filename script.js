@@ -493,11 +493,24 @@ class MapController {
         title: "Directional Light",
         expanded: false,
       });
+      this._materialsFolder = this._debugPanel.addFolder({
+        title: "Materials",
+        expanded: false,
+      });
       
       this._options.mapEl.addEventListener('model-loaded', (event) => {
         if (event.target !== this._options.mapEl) return;
-        console.log(event);
-      })
+        
+        const materials = {};
+        
+        event.detail.model.traverse((node) => {
+          if (!node.isMesh) return;
+          
+          materials[node.material.name] = node.material;
+        });
+        
+        console.log(materials);
+      });
     }
     this._renderBuildings();
     this._renderPoi();
