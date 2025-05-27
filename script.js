@@ -175,7 +175,7 @@ AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
     activeColor: { default: [0.79, 1, 0] },
-    activeEmissive: { default: [0.79, 1, 0] },
+    activeEmissive: { default: [0.28, 0.35, 0.02] },
   },
   init() {
     this.onMouseEnter = this.onMouseEnter.bind(this);
@@ -550,7 +550,7 @@ class MapController {
           if (event.target.id.includes("building") && key.includes("color")) {
             const options = {
               activeColor: { r: 0.79, g: 1, b: 0 },
-              activeEmissive: { r: 0.79, g: 1, b: 0 },
+              activeEmissive: { r: 0.28, g: 0.35, b: 0.02 },
             };
 
             materialFolder
