@@ -639,11 +639,17 @@ class MapController {
         "position",
         { step: 0.1 }
       );
-      this._dirLightFolder.addBinding(
+      // this._dirLightFolder.addBinding(
+      //   this._options.directionalLightEl.object3D,
+      //   "position",
+      //   { step: 0.1 }
+      // );
+      
+      MapController.waitForComponentInit(this._options.directionalLightEl, 'position', () => {
         this._options.directionalLightEl.object3D,
         "position",
         { step: 0.1 }
-      );
+      });
 
       MapController.waitForComponentInit(
         this._options.hemisphereLightEl,
