@@ -620,6 +620,14 @@ class MapController {
         () => {
           const light = this._options.hemisphereLightEl.getObject3D("light");
           this._hemLightFolder.addBinding(light, "intensity", { step: 0.1 });
+          this._hemLightFolder.addBinding(light, "color", {
+            color: { type: "float" },
+          });
+          this._hemLightFolder.addBinding(light, "groundColor", {
+            color: { type: "float" },
+          });
+
+          console.log(light);
         }
       );
 
@@ -629,6 +637,9 @@ class MapController {
         () => {
           const light = this._options.directionalLightEl.getObject3D("light");
           this._dirLightFolder.addBinding(light, "intensity", { step: 0.1 });
+          this._dirLightFolder.addBinding(light, "color", {
+            color: { type: "float" },
+          });
 
           const shadowFolder = this._dirLightFolder.addFolder({
             title: "Shadow",
