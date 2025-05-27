@@ -524,14 +524,15 @@ class MapController {
 
           if (event.target.id === "building-3" && key.includes("color")) {
             const options = {
-              activeColor: { r: 1, b: 1, g: 1 },
+              activeColor: { r: 0.788235294117647, b: 1, g: 0 },
             };
             materialFolder
               .addBinding(options, "activeColor", {
                 color: { type: "float" },
               })
               .on("change", (event) => {
-                console.log(event);
+                console.log(event)
+                console.log(new THREE.Color().setRGB(event.value).getHexString());
               });
           }
         });
