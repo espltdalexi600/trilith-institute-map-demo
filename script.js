@@ -498,27 +498,27 @@ class MapController {
         expanded: false,
       });
 
-      const materials = {};
-
       this._options.mapEl.addEventListener("model-loaded", (event) => {
-        // if (event.target !== this._options.mapEl) return;
+        const materials = {};
 
         event.detail.model.traverse((node) => {
           if (!node.isMesh) return;
-          if (materials.hasOwnProperty(node.material.name)) return;
-          
+
           materials[node.material.name] = node.material;
+        });
+
+        if (event.target === this._options.mapEl) {
+          const map
           
           const folder = this._materialsFolder.addFolder({
             title: node.material.name,
             expanded: false,
           });
+          
           folder.addBinding(node.material, "color", {
             color: { type: "float" },
           });
-
-          materials[node.material.name] = node.material;
-        });
+        }
       });
     }
     this._renderBuildings();
