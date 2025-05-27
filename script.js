@@ -526,12 +526,9 @@ class MapController {
       });
       
       // set defaults
-      if (materials['water']) materials['water'].color = new THREE.Color('#3dbd99');
-      // if (materials['green 1']) materials['green 1'].color = new THREE.Color('#92e6ce');
-      if (materials['green 1']) materials['green 1'].color = new THREE.Color('rgb(146,230,206)');
-      if (materials['white']) materials['white'].color = new THREE.Color('#c3bdb0');
-      
-      // console.log(materials['green 1'])
+      if (materials['water']) materials['water'].color = new THREE.Color(0.24, 0.74, 0.60);
+      if (materials['green 1']) materials['green 1'].color = new THREE.Color(0.57, 0.90, 0.81);
+      if (materials['white']) materials['white'].color = new THREE.Color(0.76, 0.74, 0.69);
 
       if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
