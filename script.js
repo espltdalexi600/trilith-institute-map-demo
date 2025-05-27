@@ -175,6 +175,7 @@ AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
     activeColor: { default: "#C9FF00" },
+    activeEmissive: { default: "#000000" },
   },
   init() {
     this.onMouseEnter = this.onMouseEnter.bind(this);
@@ -210,6 +211,11 @@ AFRAME.registerComponent("hover-control", {
         this.toColor,
         this.alpha
       );
+      this.materialToPaint.emissive.lerpColors(
+        this.fromEmmisive,
+        this.toEmmisive,
+        this.alpha
+      );
       this.alpha += 0.1;
     }
   },
@@ -227,13 +233,22 @@ AFRAME.registerComponent("hover-control", {
     if (this.alpha >= 1) this.alpha = 0.1;
     this.fromColor = this.materialToPaint.color.clone();
     this.toColor = new THREE.Color(this.data.activeColor);
+    
+    this.fromEmmisive = this.materialToPaint.emissive.clone();
+    this.toEmmisive = new THREE.Color(this.data.activeEmmisive);
+    
     this.toggleRelatedPoi();
   },
   onMouseLeave() {
     this.timeoutId = setTimeout(() => {
       if (this.alpha >= 1) this.alpha = 0.1;
+      
       this.fromColor = this.materialToPaint.color.clone();
       this.toColor = this.initialColor;
+      
+      this.fromEmmisive = this.materialToPaint.emissive.clone();
+      this.toEmmisive = this.initialEmmisive;
+      
       this.toggleRelatedPoi(false);
     }, 1000);
   },
@@ -248,6 +263,7 @@ AFRAME.registerComponent("hover-control", {
       if (material && material.name.includes("color")) {
         this.materialToPaint = material;
         this.initialColor = this.materialToPaint.color.clone();
+        this.initialEmmisive = this.materialToPaint.emissive.clone();
       }
     });
 
@@ -521,16 +537,15 @@ class MapController {
           materialFolder.addBinding(materials[key], "color", {
             color: { type: "float" },
           });
-          materialFolder.addBinding(materials[key], "emissive", {
-            color: { type: "float" },
-          });
 
           if (event.target.id.includes("building") && key.includes("color")) {
             console.log(materials[key]);
             
             const options = {
               activeColor: { r: 0.79, g: 1, b: 0 },
+              emissive: { r: 0, g: 0, b: 0 },
             };
+            
             materialFolder
               .addBinding(options, "activeColor", {
                 color: { type: "float" },
@@ -546,6 +561,24 @@ class MapController {
                   ?.setAttribute(
                     "hover-control",
                     `activeColor: #${color.getHexString()};`
+                  );
+              });
+            
+            materialFolder
+              .addBinding(options, "emissive", {
+                color: { type: "float" },
+              })
+              .on("change", ({ value }) => {
+                const color = new THREE.Color().setRGB(
+                  value.r,
+                  value.b,
+                  value.g
+                );
+                document
+                  .getElementById(event.target.id)
+                  ?.setAttribute(
+                    "hover-control",
+                    `activeEmissive: #${color.getHexString()};`
                   );
               });
           }
