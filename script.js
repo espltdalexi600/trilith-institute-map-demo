@@ -497,19 +497,31 @@ class MapController {
         title: "Materials",
         expanded: false,
       });
-      
-      this._options.mapEl.addEventListener('model-loaded', (event) => {
-        if (event.target !== this._options.mapEl) return;
-        
-        const materials = {};
-        
+
+      const materials = {};
+
+      this._options.mapEl.addEventListener("model-loaded", (event) => {
+        // if (event.target !== this._options.mapEl) return;
+
         event.detail.model.traverse((node) => {
           if (!node.isMesh) return;
           
+          if (ma)
+
           materials[node.material.name] = node.material;
         });
-        
-        console.log(materials);
+      });
+
+      console.log(materials);
+
+      Object.keys(materials).forEach((key) => {
+        const folder = this._materialsFolder.addFolder({
+          title: key,
+          expanded: false,
+        });
+        folder.addBinding(materials[key], "color", {
+          color: { type: "float" },
+        });
       });
     }
     this._renderBuildings();
