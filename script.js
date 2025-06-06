@@ -601,6 +601,15 @@ class MapController {
         materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
       
       console.log(event);
+      
+      if (event.target.id.includes('building-1') || event.target.id.includes('building-2')) {
+        const material = materials["color 1"] || materials["color 2"] || materials["color 3"];
+        if (!material) return;
+        
+        console.log('ok');
+        
+        material.color = new THREE.Color(0.66, 0.53, 0.53); // {r: 0.66, g: 0.53, b: 0.53}
+      }
 
       if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
@@ -693,7 +702,7 @@ class MapController {
             .map((id) => `${this._options.prefix}poi-${id}`)
             .join(", ")}; activeColor: ${
           building?.activceColor
-        }; color: ${building?.activeEmissive};"
+            }; color: ${building?.activeEmissive};"
 				></a-entity>`
       );
     });
