@@ -173,45 +173,45 @@ const poi = [
 const buildings = [
   {
     id: 1,
-    color: { r: 0.66, b: 0.53, g: 0.53 },
-    activeColor: { r: 0.47, b: 0.29, g: 0.33 },
-    activeEmissive: { r: 0.47, b: 0.29, g: 0.33 },
+    color: { r: 0.66, g: 0.53, b: 0.53 },
+    activeColor: { r: 0.47, g: 0.33, b: 0.29 },
+    activeEmissive: { r: 0.47, g: 0.33, b: 0.29 },
   },
   {
     id: 2,
-    color: { r: 0.66, b: 0.53, g: 0.53 },
-    activeColor: { r: 0.47, b: 0.29, g: 0.33 },
-    activeEmissive: { r: 0.47, b: 0.29, g: 0.33 },
+    color: { r: 0.66, g: 0.53, b: 0.53 },
+    activeColor: { r: 0.47, g: 0.33, b: 0.29 },
+    activeEmissive: { r: 0.47, g: 0.33, b: 0.29 },
   },
   {
     id: 3,
-    color: {r: 0.66, b: 0.63, g: 0.49},
-    activeColor: {r: 0.55, b: 0.54, g: 0.45},
-    activeEmissive: {r: 0.55, b: 0.54, g: 0.45},
+    color: { r: 0.66, g: 0.49, b: 0.63 },
+    activeColor: { r: 0.55, g: 0.45, b: 0.54 },
+    activeEmissive: { r: 0.55, g: 0.45, b: 0.54 },
   },
   {
     id: 4,
-    color: {r: 0.66, b: 0.63, g: 0.49},
-    activeColor: {r: 0.55, b: 0.54, g: 0.45},
-    activeEmissive: {r: 0.55, b: 0.54, g: 0.45},
+    color: { r: 0.66, g: 0.49, b: 0.63 },
+    activeColor: { r: 0.55, g: 0.45, b: 0.54 },
+    activeEmissive: { r: 0.55, g: 0.45, b: 0.54 },
   },
   {
     id: 5,
-    color: {r: 0.76, b: 0.60, g: 0.60},
-    activeColor: {r: 0.88, b: 0.71, g: 0.71},
-    activeEmissive: {r: 0.88, b: 0.71, g: 0.71},
+    color: { r: 0.76, g: 0.6, b: 0.6 },
+    activeColor: { r: 0.88, g: 0.71, b: 0.71 },
+    activeEmissive: { r: 0.88, g: 0.71, b: 0.71 },
   },
   {
     id: 6,
-    color: {r: 0.76, b: 0.60, g: 0.60},
-    activeColor: {r: 0.88, b: 0.71, g: 0.71},
-    activeEmissive: {r: 0.88, b: 0.71, g: 0.71},
+    color: { r: 0.76, g: 0.6, b: 0.6 },
+    activeColor: { r: 0.88, g: 0.71, b: 0.71 },
+    activeEmissive: { r: 0.88, g: 0.71, b: 0.71 },
   },
   {
     id: 7,
-    color: {r: 0.76, b: 0.60, g: 0.60},
-    activeColor: {r: 0.88, b: 0.71, g: 0.71},
-    activeEmissive: {r: 0.88, b: 0.71, g: 0.71},
+    color: { r: 0.76, g: 0.6, b: 0.6 },
+    activeColor: { r: 0.88, g: 0.71, b: 0.71 },
+    activeEmissive: { r: 0.88, g: 0.71, b: 0.71 },
   },
 ];
 
@@ -630,8 +630,6 @@ class MapController {
           if (event.target.id.includes("building") && key.includes("color")) {
             const id = Number(event.target.dataset.id);
             const building = buildings.find((item) => item.id === id);
-            
-            console.log(id, building);
 
             const options = {
               activeColor: building?.activeColor || { r: 0.79, g: 1, b: 0 },
@@ -901,6 +899,16 @@ class MapController {
               if (!node.isMesh) return;
 
               const { topColor, bottomColor } = node.material.uniforms;
+              
+              // {r: 0.67, g: 0.93, b: 0.92}
+              topColor.value.x = 0.67;
+              topColor.value.y = 0.93;
+              topColor.value.z = 0.92;
+              
+              // {r: 0.04, g: 0.38, b: 0.36}
+              bottomColor.value.x = 0.04;
+              bottomColor.value.y = 0.38;
+              bottomColor.value.z = 0.36;
 
               const colors = {
                 topColor: new THREE.Color(
