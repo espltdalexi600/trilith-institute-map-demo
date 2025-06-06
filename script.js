@@ -170,6 +170,51 @@ const poi = [
   },
 ];
 
+const buildings = [
+  {
+    id: 1,
+    color: '{r: 0.66, g: 0.53, b: 0.53}',
+    activeColor: '',
+    activeEmissive: '',
+  },
+  {
+    id: 2,
+    color: '',
+    activeColor: '',
+    activeEmissive: '',
+  },
+  {
+    id: 3,
+    color: '',
+    activeColor: '',
+    activeEmissive: '',
+  },
+  {
+    id: 4,
+    color: '',
+    activeColor: '',
+    activeEmissive: '',
+  },
+  {
+    id: 5,
+    color: '',
+    activeColor: '',
+    activeEmissive: '',
+  },
+  {
+    id: 6,
+    color: '',
+    activeColor: '',
+    activeEmissive: '',
+  },
+  {
+    id: 7,
+    color: '',
+    activeColor: '',
+    activeEmissive: '',
+  },
+];
+
 // register AFRAME components
 AFRAME.registerComponent("hover-control", {
   schema: {
@@ -537,7 +582,7 @@ class MapController {
         materials[node.material.name] = node.material;
       });
 
-      // set defaults
+      // set defaults      
       if (materials["water"])
         materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
       if (materials["green 1"])
@@ -550,6 +595,10 @@ class MapController {
         materials["asphalt"].color = new THREE.Color(0.04, 0.04, 0.04); // {r: 0.04, g: 0.04, b: 0.04}
       if (materials["ground"])
         materials["ground"].color = new THREE.Color(0.01, 0.01, 0.01); // {r: 0.01, g: 0.01, b: 0.01}
+      if (materials["houses 1"])
+        materials["houses 1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
+      if (materials["houses 2"])
+        materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
 
       if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
