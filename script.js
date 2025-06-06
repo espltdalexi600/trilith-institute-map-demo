@@ -229,16 +229,24 @@ AFRAME.registerComponent("hover-control", {
   },
   onMouseEnter() {
     clearTimeout(this.timeoutId);
-    
-    const {activeColor, activeEmissive} = this.data;
+
+    const { activeColor, activeEmissive } = this.data;
 
     if (this.alpha >= 1) this.alpha = 0.1;
     this.fromColor = this.materialToPaint.color.clone();
-    this.toColor = new THREE.Color(activeColor[0], activeColor[1], activeColor[2]);
+    this.toColor = new THREE.Color(
+      activeColor[0],
+      activeColor[1],
+      activeColor[2]
+    );
 
     this.fromEmissive = this.materialToPaint.emissive.clone();
-    this.toEmissive = new THREE.Color(activeEmissive[0], activeEmissive[1], activeEmissive[2]);
-    
+    this.toEmissive = new THREE.Color(
+      activeEmissive[0],
+      activeEmissive[1],
+      activeEmissive[2]
+    );
+
     this.toggleRelatedPoi();
   },
   onMouseLeave() {
@@ -528,11 +536,14 @@ class MapController {
 
         materials[node.material.name] = node.material;
       });
-      
+
       // set defaults
-      if (materials['water']) materials['water'].color = new THREE.Color(0.24, 0.74, 0.60);
-      if (materials['green 1']) materials['green 1'].color = new THREE.Color(0.57, 0.90, 0.81);
-      if (materials['white']) materials['white'].color = new THREE.Color(0.76, 0.74, 0.69);
+      if (materials["water"])
+        materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
+      if (materials["green 1"])
+        materials["green 1"].color = new THREE.Color(0.57, 0.9, 0.81);
+      if (materials["white"])
+        materials["white"].color = new THREE.Color(0.76, 0.74, 0.69);
 
       if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
@@ -690,7 +701,7 @@ class MapController {
       "light",
       () => {
         const light = this._options.directionalLightEl.getObject3D("light");
-        light.shadow.normalBias = 0.035;        
+        light.shadow.normalBias = 0.035;
         light.shadow.intensity = 1.5;
       }
     );
@@ -777,22 +788,45 @@ class MapController {
       );
     }
   }
-  
-  _configureSky() {    
-    MapController.waitForComponentInit(this._options.sceneEl, 'environment', () => {
-      const skyEl = this._options.sceneEl.querySelector('a-sky');
-      if (!skyEl) return;
-      
-      MapController.waitForComponentInit(skyEl, 'material', () => {        
-        setTimeout(() => {
-          skyEl.object3D.traverse((node) => {
-            if (!node.isMesh) return;
 
-            console.log(node.material.uniforms);
-          });  
-        }, 0);
-      });
-    });
+  _configureSky() {
+    MapController.waitForComponentInit(
+      this._options.sceneEl,
+      "environment",
+      () => {
+        const skyEl = this._options.sceneEl.querySelector("a-sky");
+        if (!skyEl) return;
+
+        if (this._options.debug) {
+          this._skyFolder = this._debugPanel.addFolder({
+            title: "Sky",
+            expanded: false,
+          });
+        }
+
+        MapController.waitForComponentInit(skyEl, "material", () => {
+          setTimeout(() => {
+            skyEl.object3D.traverse((node) => {
+              if (!node.isMesh) return;
+
+              console.log(node.material.uniforms);
+              
+              const topColor = 
+
+              if (this._options.debug) {
+                this._skyFolder.addBinding(
+                  node.material.uniforms,
+                  "topColor",
+                  {
+                    color: { type: "float" },
+                  }
+                );
+              }
+            });
+          }, 0);
+        });
+      }
+    );
   }
 }
 
