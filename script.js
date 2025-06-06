@@ -4,7 +4,7 @@ const poi = [
     id: 1,
     title: "Amici Italian Café",
     icon: "cafe",
-    buildingId: "3",
+    buildingId: 3,
     type: "savor",
     position: "6.6 0 -7.1",
   },
@@ -12,7 +12,7 @@ const poi = [
     id: 2,
     title: "Woodstone Bakery & Café",
     icon: "cafe",
-    buildingId: "2",
+    buildingId: 2,
     type: "savor",
     position: "0.1 0 -7.1",
   },
@@ -20,7 +20,7 @@ const poi = [
     id: 3,
     title: "Honeysuckle Gelato",
     icon: "cafe",
-    buildingId: "7",
+    buildingId: 7,
     type: "savor",
     position: "-4.2 0 -4.0",
   },
@@ -28,7 +28,7 @@ const poi = [
     id: 4,
     title: "Sensu Sushi Restaurant and Bar",
     icon: "cafe",
-    buildingId: "7",
+    buildingId: 7,
     type: "savor",
     position: "-3.1 0 -4.3",
   },
@@ -36,7 +36,7 @@ const poi = [
     id: 5,
     title: "Prologue Dining & Drinks",
     icon: "cafe",
-    buildingId: "4",
+    buildingId: 4,
     type: "savor",
     position: "10.6 0 -3.0",
   },
@@ -44,7 +44,7 @@ const poi = [
     id: 6,
     title: "Oliver's Twist Bar & View",
     icon: "cafe",
-    buildingId: "4",
+    buildingId: 4,
     type: "savor",
     position: "10.5 0 -3.5",
   },
@@ -52,7 +52,7 @@ const poi = [
     id: 7,
     title: "Enzo",
     icon: "cafe",
-    buildingId: "7",
+    buildingId: 7,
     type: "savor",
     position: "4.9 0 -4.0",
   },
@@ -60,7 +60,7 @@ const poi = [
     id: 8,
     title: "CT Cantina & Taqueria",
     icon: "cafe",
-    buildingId: "2",
+    buildingId: 2,
     type: "savor",
     position: "5.0 0 -7.3",
   },
@@ -68,7 +68,7 @@ const poi = [
     id: 9,
     title: "Hero",
     icon: "cafe",
-    buildingId: "5",
+    buildingId: 5,
     type: "savor",
     position: "-9.7 0 -2.8",
   },
@@ -76,7 +76,7 @@ const poi = [
     id: 10,
     title: "The Funky Shack Mercantile and Flower Market",
     icon: "shop",
-    buildingId: "2",
+    buildingId: 2,
     type: "shop",
     position: "2 0 -7",
   },
@@ -84,7 +84,7 @@ const poi = [
     id: 11,
     title: "Native Collective",
     icon: "shop",
-    buildingId: "7",
+    buildingId: 7,
     type: "shop",
     position: "1 0 -1.3",
   },
@@ -92,7 +92,7 @@ const poi = [
     id: 12,
     title: "Edwin Jarvis",
     icon: "shop",
-    buildingId: "6",
+    buildingId: 6,
     type: "shop",
     position: "6.5 0 -14.9",
   },
@@ -100,7 +100,7 @@ const poi = [
     id: 13,
     title: "Archer Paper Goods",
     icon: "shop",
-    buildingId: "7",
+    buildingId: 7,
     type: "shop",
     position: "0.4 0 -1.3",
   },
@@ -108,7 +108,7 @@ const poi = [
     id: 14,
     title: "Leyland Blue",
     icon: "shop",
-    buildingId: "3",
+    buildingId: 3,
     type: "shop",
     position: "7.3 0 -7.1",
   },
@@ -116,7 +116,7 @@ const poi = [
     id: 15,
     title: "180 Pure Home",
     icon: "shop",
-    buildingId: "2",
+    buildingId: 2,
     type: "shop",
     position: "1.4 0 -7.0",
   },
@@ -124,7 +124,7 @@ const poi = [
     id: 16,
     title: "Pet Wants",
     icon: "shop",
-    buildingId: "3",
+    buildingId: 3,
     type: "shop",
     position: "6.9 0 -7.1",
   },
@@ -132,7 +132,7 @@ const poi = [
     id: 17,
     title: "Nourish + Bloom Market",
     icon: "shop",
-    buildingId: "7",
+    buildingId: 7,
     type: "shop",
     position: "0.7 0 -1.7",
   },
@@ -140,7 +140,7 @@ const poi = [
     id: 18,
     title: "Roam at Trilith",
     icon: "shop",
-    buildingId: "5",
+    buildingId: 5,
     type: "shop",
     position: "-11.7 0 -3.8",
   },
@@ -148,7 +148,7 @@ const poi = [
     id: 19,
     title: "Fairway Social Trilith",
     icon: "toilet",
-    buildingId: "2",
+    buildingId: 2,
     type: "connect",
     position: "-3.2 0 -7.6",
   },
@@ -156,7 +156,7 @@ const poi = [
     id: 20,
     title: "Passion City Church Trilith",
     icon: "toilet",
-    buildingId: "1",
+    buildingId: 1,
     type: "connect",
     position: "-42.9 0 3.5",
   },
@@ -164,7 +164,7 @@ const poi = [
     id: 21,
     title: "Trilith Guesthouse",
     icon: "toilet",
-    buildingId: "4",
+    buildingId: 4,
     type: "connect",
     position: "10.9 0 -2.3",
   },
@@ -687,10 +687,16 @@ class MapController {
       new Set(this._options.poi.map(({ buildingId }) => buildingId))
     );
     buildingIds.forEach((id) => {
-      const building = buildings.find((item) => item.id === id);
       const relatedPoiIds = poi
         .filter(({ buildingId }) => buildingId === id)
         .map(({ id }) => id);
+      const relatedPoiIdsStr = relatedPoiIds.map((id) => `${this._options.prefix}poi-${id}`).join(", ");
+      
+      const building = buildings.find((item) => item.id === id);
+      const activeColor = building?.activeColor || { r: 0.79, g: 1, b: 0 };
+      const activeColorStr = `${activeColor.r}, ${activeColor.b}, ${activeColor.g}`;
+      
+      console.log(building);
 
       this._options.mapEl.insertAdjacentHTML(
         "beforeend",
@@ -698,11 +704,9 @@ class MapController {
 					id="${this._options.prefix}building-${id}" 
 					class="cantap" 
 					gltf-model="#${this._options.prefix}building-asset-${id}" 
-					hover-control="relatedPoiIds: ${relatedPoiIds
-            .map((id) => `${this._options.prefix}poi-${id}`)
-            .join(", ")}; activeColor: ${
-          building?.activceColor
-            }; color: ${building?.activeEmissive};"
+					hover-control="
+            relatedPoiIds: ${relatedPoiIdsStr}; 
+            activeColor: ${activeColorStr};"
 				></a-entity>`
       );
     });
