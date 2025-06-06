@@ -173,7 +173,7 @@ const poi = [
 const buildings = [
   {
     id: 1,
-    color: {r: 0.66, g: 0.53, b: 0.53},
+    color: {r: 0.66, b: 0.53, g: 0.53},
     activeColor: {r: 0.47, g: 0.33, b: 0.29},
     activeEmissive: {r: 0.47, g: 0.33, b: 0.29},
   },
@@ -583,32 +583,32 @@ class MapController {
       });
 
       // set defaults
-      if (materials["water"])
-        materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
-      if (materials["green 1"])
-        materials["green 1"].color = new THREE.Color(0.03, 0.12, 0.13); // {r: 0.03, g: 0.12, b: 0.13}
-      if (materials["green 2"])
-        materials["green 2"].color = new THREE.Color(0.09, 0.22, 0.23); // {r: 0.09, g: 0.22, b: 0.23}
-      if (materials["white"])
-        materials["white"].color = new THREE.Color(0.76, 0.74, 0.69);
-      if (materials["asphalt"])
-        materials["asphalt"].color = new THREE.Color(0.04, 0.04, 0.04); // {r: 0.04, g: 0.04, b: 0.04}
-      if (materials["ground"])
-        materials["ground"].color = new THREE.Color(0.01, 0.01, 0.01); // {r: 0.01, g: 0.01, b: 0.01}
-      if (materials["houses 1"])
-        materials["houses 1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
-      if (materials["houses 2"])
-        materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
-      
-      console.log(event);
-      
-      if (event.target.id.includes('building-1') || event.target.id.includes('building-2')) {
+      if (event.target.id.includes('map')) {
+        if (materials["water"])
+          materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
+        if (materials["green 1"])
+          materials["green 1"].color = new THREE.Color(0.03, 0.12, 0.13); // {r: 0.03, g: 0.12, b: 0.13}
+        if (materials["green 2"])
+          materials["green 2"].color = new THREE.Color(0.09, 0.22, 0.23); // {r: 0.09, g: 0.22, b: 0.23}
+        if (materials["white"])
+          materials["white"].color = new THREE.Color(0.76, 0.74, 0.69);
+        if (materials["asphalt"])
+          materials["asphalt"].color = new THREE.Color(0.04, 0.04, 0.04); // {r: 0.04, g: 0.04, b: 0.04}
+        if (materials["ground"])
+          materials["ground"].color = new THREE.Color(0.01, 0.01, 0.01); // {r: 0.01, g: 0.01, b: 0.01}
+        if (materials["houses 1"])
+          materials["houses 1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
+        if (materials["houses 2"])
+          materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
+      } else if (event.target.id.includes('building')) {
+        const id = Number(event.target.dataset.id);
+        const building = buildings.find((item) => item.id === id);
         const material = materials["color 1"] || materials["color 2"] || materials["color 3"];
         if (!material) return;
         
-        console.log('ok');
+        const color = building?.color || {r: 0.66, g: 0.53, b: 0.53}
         
-        material.color = new THREE.Color(0.66, 0.53, 0.53); // {r: 0.66, g: 0.53, b: 0.53}
+        material.color = new THREE.Color(color.r, color.b, color.g);
       }
 
       if (this._options.debug) {
@@ -627,9 +627,12 @@ class MapController {
           });
 
           if (event.target.id.includes("building") && key.includes("color")) {
+            const id = Number(event.target.dataset.id);
+            const building = buildings.find((item) => item.id === id);
+            
             const options = {
-              activeColor: { r: 0.79, g: 1, b: 0 },
-              activeEmissive: { r: 0.28, g: 0.35, b: 0.02 },
+              activeColor: building?.activeColor || { r: 0.79, g: 1, b: 0 },
+              activeEmissive: building?.activeEmissive || { r: 0.28, g: 0.35, b: 0.02 },
             };
 
             materialFolder
@@ -691,12 +694,11 @@ class MapController {
         .filter(({ buildingId }) => buildingId === id)
         .map(({ id }) => id);
       const relatedPoiIdsStr = relatedPoiIds.map((id) => `${this._options.prefix}poi-${id}`).join(", ");
-      
       const building = buildings.find((item) => item.id === id);
       const activeColor = building?.activeColor || { r: 0.79, g: 1, b: 0 };
       const activeColorStr = `${activeColor.r}, ${activeColor.b}, ${activeColor.g}`;
-      
-      console.log(building);
+      const activeEmissive = building?.activeEmissive || { r: 0.79, g: 1, b: 0 };
+      const activeEmissiveStr = `${activeEmissive.r}, ${activeEmissive.b}, ${activeEmissive.g}`;
 
       this._options.mapEl.insertAdjacentHTML(
         "beforeend",
@@ -706,7 +708,9 @@ class MapController {
 					gltf-model="#${this._options.prefix}building-asset-${id}" 
 					hover-control="
             relatedPoiIds: ${relatedPoiIdsStr}; 
-            activeColor: ${activeColorStr};"
+            activeColor: ${activeColorStr};
+            activeEmissive: ${activeEmissiveStr};
+          "
 				></a-entity>`
       );
     });
