@@ -592,6 +592,8 @@ class MapController {
           materials["green 1"].color = new THREE.Color(0.03, 0.12, 0.13); // {r: 0.03, g: 0.12, b: 0.13}
         if (materials["green 2"])
           materials["green 2"].color = new THREE.Color(0.09, 0.22, 0.23); // {r: 0.09, g: 0.22, b: 0.23}
+        if (materials["green 3"])
+          materials["green 3"].color = new THREE.Color(0.38, 0.69, 0.60); // {r: 0.38, g: 0.69, b: 0.60}
         if (materials["white"])
           materials["white"].color = new THREE.Color(0.76, 0.74, 0.69);
         if (materials["asphalt"])
