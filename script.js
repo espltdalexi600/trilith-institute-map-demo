@@ -480,6 +480,7 @@ class MapController {
   _poiFolder;
   _hemLightFolder;
   _dirLightFolder;
+  _skyFolder;
   _showPoiAnchors = false;
 
   constructor(options = {}) {
@@ -782,14 +783,14 @@ class MapController {
       const skyEl = this._options.sceneEl.querySelector('a-sky');
       if (!skyEl) return;
       
-      MapController.waitForComponentInit(skyEl, 'material', () => {
-        console.log(skyEl.object3D);
-        
-        skyEl.object3D.traverse((node) => {
-          if (!node.isMesh) return;
+      MapController.waitForComponentInit(skyEl, 'material', () => {        
+        setTimeout(() => {
+          skyEl.object3D.traverse((node) => {
+            if (!node.isMesh) return;
 
-          console.log(node);
-        });
+            console.log(node.material.uniforms);
+          });  
+        }, 0);
       });
     });
   }
