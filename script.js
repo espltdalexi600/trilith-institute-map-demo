@@ -809,18 +809,43 @@ class MapController {
             skyEl.object3D.traverse((node) => {
               if (!node.isMesh) return;
 
-              console.log(node.material.uniforms);
-              
-              const topColor = 
+              console.log(node.material);
+
+              const { topColor, bottomColor } = node.material.uniforms;
+
+              const colors = {
+                topColor: new THREE.Color(
+                  topColor.value.x,
+                  topColor.value.y,
+                  topColor.value.z
+                ),
+                bottomColor: new THREE.Color(
+                  bottomColor.value.x,
+                  bottomColor.value.y,
+                  bottomColor.value.z
+                ),
+              };
 
               if (this._options.debug) {
-                this._skyFolder.addBinding(
-                  node.material.uniforms,
-                  "topColor",
-                  {
+                this._skyFolder
+                  .addBinding(colors, "topColor", {
                     color: { type: "float" },
-                  }
-                );
+                  })
+                  .on("change", ({ value }) => {
+                    topColor.value.x = value.r;
+                    topColor.value.y = value.b;
+                    topColor.value.z = value.g;
+                  });
+
+                this._skyFolder
+                  .addBinding(colors, "bottomColor", {
+                    color: { type: "float" },
+                  })
+                  .on("change", ({ value }) => {
+                    bottomColor.value.x = value.r;
+                    bottomColor.value.y = value.b;
+                    bottomColor.value.z = value.g;
+                  });
               }
             });
           }, 0);
