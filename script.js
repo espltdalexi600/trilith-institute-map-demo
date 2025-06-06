@@ -173,46 +173,46 @@ const poi = [
 const buildings = [
   {
     id: 1,
-    color: {r: 0.66, b: 0.53, g: 0.53},
-    activeColor: {r: 0.47, g: 0.33, b: 0.29},
-    activeEmissive: {r: 0.47, g: 0.33, b: 0.29},
+    color: { r: 0.66, b: 0.53, g: 0.53 },
+    activeColor: { r: 0.47, b: 0.29, g: 0.33 },
+    activeEmissive: { r: 0.47, b: 0.29, g: 0.33 },
   },
   {
     id: 2,
-    color: {r: 0.66, g: 0.53, b: 0.53},
-    activeColor: {r: 0.47, g: 0.33, b: 0.29},
-    activeEmissive: {r: 0.47, g: 0.33, b: 0.29},
+    color: { r: 0.66, b: 0.53, g: 0.53 },
+    activeColor: { r: 0.47, b: 0.29, g: 0.33 },
+    activeEmissive: { r: 0.47, b: 0.29, g: 0.33 },
   },
-  // {
-  //   id: 3,
-  //   color: "",
-  //   activeColor: "",
-  //   activeEmissive: "",
-  // },
-  // {
-  //   id: 4,
-  //   color: "",
-  //   activeColor: "",
-  //   activeEmissive: "",
-  // },
-  // {
-  //   id: 5,
-  //   color: "",
-  //   activeColor: "",
-  //   activeEmissive: "",
-  // },
-  // {
-  //   id: 6,
-  //   color: "",
-  //   activeColor: "",
-  //   activeEmissive: "",
-  // },
-  // {
-  //   id: 7,
-  //   color: "",
-  //   activeColor: "",
-  //   activeEmissive: "",
-  // },
+  {
+    id: 3,
+    color: {r: 0.66, b: 0.63, g: 0.49},
+    activeColor: {r: 0.55, b: 0.54, g: 0.45},
+    activeEmissive: {r: 0.55, b: 0.54, g: 0.45},
+  },
+  {
+    id: 4,
+    color: {r: 0.66, b: 0.63, g: 0.49},
+    activeColor: {r: 0.55, b: 0.54, g: 0.45},
+    activeEmissive: {r: 0.55, b: 0.54, g: 0.45},
+  },
+  {
+    id: 5,
+    color: {r: 0.76, b: 0.60, g: 0.60},
+    activeColor: {r: 0.88, b: 0.71, g: 0.71},
+    activeEmissive: {r: 0.88, b: 0.71, g: 0.71},
+  },
+  {
+    id: 6,
+    color: {r: 0.76, b: 0.60, g: 0.60},
+    activeColor: {r: 0.88, b: 0.71, g: 0.71},
+    activeEmissive: {r: 0.88, b: 0.71, g: 0.71},
+  },
+  {
+    id: 7,
+    color: {r: 0.76, b: 0.60, g: 0.60},
+    activeColor: {r: 0.88, b: 0.71, g: 0.71},
+    activeEmissive: {r: 0.88, b: 0.71, g: 0.71},
+  },
 ];
 
 // register AFRAME components
@@ -583,7 +583,7 @@ class MapController {
       });
 
       // set defaults
-      if (event.target.id.includes('map')) {
+      if (event.target.id.includes("map")) {
         if (materials["water"])
           materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
         if (materials["green 1"])
@@ -600,14 +600,15 @@ class MapController {
           materials["houses 1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
         if (materials["houses 2"])
           materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
-      } else if (event.target.id.includes('building')) {
+      } else if (event.target.id.includes("building")) {
         const id = Number(event.target.dataset.id);
         const building = buildings.find((item) => item.id === id);
-        const material = materials["color 1"] || materials["color 2"] || materials["color 3"];
+        const material =
+          materials["color 1"] || materials["color 2"] || materials["color 3"];
         if (!material) return;
-        
-        const color = building?.color || {r: 0.66, g: 0.53, b: 0.53}
-        
+
+        const color = building?.color || { r: 0.66, g: 0.53, b: 0.53 };
+
         material.color = new THREE.Color(color.r, color.b, color.g);
       }
 
@@ -630,9 +631,15 @@ class MapController {
             const id = Number(event.target.dataset.id);
             const building = buildings.find((item) => item.id === id);
             
+            console.log(id, building);
+
             const options = {
               activeColor: building?.activeColor || { r: 0.79, g: 1, b: 0 },
-              activeEmissive: building?.activeEmissive || { r: 0.28, g: 0.35, b: 0.02 },
+              activeEmissive: building?.activeEmissive || {
+                r: 0.28,
+                g: 0.35,
+                b: 0.02,
+              },
             };
 
             materialFolder
@@ -693,11 +700,17 @@ class MapController {
       const relatedPoiIds = poi
         .filter(({ buildingId }) => buildingId === id)
         .map(({ id }) => id);
-      const relatedPoiIdsStr = relatedPoiIds.map((id) => `${this._options.prefix}poi-${id}`).join(", ");
+      const relatedPoiIdsStr = relatedPoiIds
+        .map((id) => `${this._options.prefix}poi-${id}`)
+        .join(", ");
       const building = buildings.find((item) => item.id === id);
       const activeColor = building?.activeColor || { r: 0.79, g: 1, b: 0 };
       const activeColorStr = `${activeColor.r}, ${activeColor.b}, ${activeColor.g}`;
-      const activeEmissive = building?.activeEmissive || { r: 0.79, g: 1, b: 0 };
+      const activeEmissive = building?.activeEmissive || {
+        r: 0.79,
+        g: 1,
+        b: 0,
+      };
       const activeEmissiveStr = `${activeEmissive.r}, ${activeEmissive.b}, ${activeEmissive.g}`;
 
       this._options.mapEl.insertAdjacentHTML(
@@ -711,6 +724,7 @@ class MapController {
             activeColor: ${activeColorStr};
             activeEmissive: ${activeEmissiveStr};
           "
+          data-id="${id}"
 				></a-entity>`
       );
     });
@@ -885,8 +899,6 @@ class MapController {
           setTimeout(() => {
             skyEl.object3D.traverse((node) => {
               if (!node.isMesh) return;
-
-              console.log(node.material);
 
               const { topColor, bottomColor } = node.material.uniforms;
 
