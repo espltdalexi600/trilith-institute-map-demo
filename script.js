@@ -783,7 +783,13 @@ class MapController {
       if (!skyEl) return;
       
       MapController.waitForComponentInit(skyEl, 'material', () => {
-        console.log(skyEl);
+        console.log(skyEl.object3D);
+        
+        skyEl.object3D.traverse((node) => {
+          if (!node.isMesh) return;
+
+          console.log(node);
+        });
       });
     });
   }
