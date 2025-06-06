@@ -541,9 +541,15 @@ class MapController {
       if (materials["water"])
         materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
       if (materials["green 1"])
-        materials["green 1"].color = new THREE.Color(0.57, 0.9, 0.81);
+        materials["green 1"].color = new THREE.Color(0.03, 0.12, 0.13); // {r: 0.03, g: 0.12, b: 0.13}
+      if (materials["green 2"])
+        materials["green 2"].color = new THREE.Color(0.09, 0.22, 0.23); // {r: 0.09, g: 0.22, b: 0.23}
       if (materials["white"])
         materials["white"].color = new THREE.Color(0.76, 0.74, 0.69);
+      if (materials["asphalt"])
+        materials["asphalt"].color = new THREE.Color(0.04, 0.04, 0.04); // {r: 0.04, g: 0.04, b: 0.04}
+      if (materials["ground"])
+        materials["ground"].color = new THREE.Color(0.01, 0.01, 0.01); // {r: 0.01, g: 0.01, b: 0.01}
 
       if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
