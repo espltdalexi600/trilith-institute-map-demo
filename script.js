@@ -173,45 +173,45 @@ const poi = [
 const buildings = [
   {
     id: 1,
-    color: '{r: 0.66, g: 0.53, b: 0.53}',
-    activeColor: '',
-    activeEmissive: '',
+    color: "0.66, 0.53, 0.53",
+    activeColor: "0.47, 0.33, 0.29",
+    activeEmissive: "0.47, 0.33, 0.29",
   },
   {
     id: 2,
-    color: '',
-    activeColor: '',
-    activeEmissive: '',
+    color: "0.66, 0.53, 0.53",
+    activeColor: "0.47, 0.33, 0.29",
+    activeEmissive: "0.47, 0.33, 0.29",
   },
   {
     id: 3,
-    color: '',
-    activeColor: '',
-    activeEmissive: '',
+    color: "",
+    activeColor: "",
+    activeEmissive: "",
   },
   {
     id: 4,
-    color: '',
-    activeColor: '',
-    activeEmissive: '',
+    color: "",
+    activeColor: "",
+    activeEmissive: "",
   },
   {
     id: 5,
-    color: '',
-    activeColor: '',
-    activeEmissive: '',
+    color: "",
+    activeColor: "",
+    activeEmissive: "",
   },
   {
     id: 6,
-    color: '',
-    activeColor: '',
-    activeEmissive: '',
+    color: "",
+    activeColor: "",
+    activeEmissive: "",
   },
   {
     id: 7,
-    color: '',
-    activeColor: '',
-    activeEmissive: '',
+    color: "",
+    activeColor: "",
+    activeEmissive: "",
   },
 ];
 
@@ -219,6 +219,7 @@ const buildings = [
 AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
+    color: { default: [0.79, 1, 0] },
     activeColor: { default: [0.79, 1, 0] },
     activeEmissive: { default: [0.28, 0.35, 0.02] },
   },
@@ -582,7 +583,7 @@ class MapController {
         materials[node.material.name] = node.material;
       });
 
-      // set defaults      
+      // set defaults
       if (materials["water"])
         materials["water"].color = new THREE.Color(0.24, 0.74, 0.6);
       if (materials["green 1"])
@@ -676,6 +677,7 @@ class MapController {
       new Set(this._options.poi.map(({ buildingId }) => buildingId))
     );
     buildingIds.forEach((id) => {
+      const building = buildings.find((item) => item.id === id);
       const relatedPoiIds = poi
         .filter(({ buildingId }) => buildingId === id)
         .map(({ id }) => id);
@@ -688,7 +690,9 @@ class MapController {
 					gltf-model="#${this._options.prefix}building-asset-${id}" 
 					hover-control="relatedPoiIds: ${relatedPoiIds
             .map((id) => `${this._options.prefix}poi-${id}`)
-            .join(", ")};"
+            .join(", ")}; color: ${building?.color}; activeColor: ${
+          building?.activceColor
+        }; color: ${building?.activeEmissive};"
 				></a-entity>`
       );
     });
