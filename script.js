@@ -463,6 +463,7 @@ class MapController {
   }
 
   _options = {
+    sceneEl: document.getElementById("scene"),
     cameraEl: document.getElementById("camera"),
     mapEl: document.getElementById("map"),
     // container for 2D POI
@@ -586,6 +587,7 @@ class MapController {
     this._renderBuildings();
     this._renderPoi();
     this._configureLights();
+    this._configureSky();
   }
 
   filterPoiByType(type) {
@@ -773,6 +775,17 @@ class MapController {
         }
       );
     }
+  }
+  
+  _configureSky() {    
+    MapController.waitForComponentInit(this._options.sceneEl, 'environment', () => {
+      const skyEl = this._options.sceneEl.querySelector('a-sky');
+      if (!skyEl) return;
+      
+      MapController.waitForComponentInit(skyEl, 'material', () => {
+        console.log(skyEl);
+      });
+    });
   }
 }
 
