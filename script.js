@@ -308,24 +308,26 @@ AFRAME.registerComponent("hover-control", {
     }, 1000);
   },
   onModelLoaded() {
-    const mesh = this.el.getObject3D("mesh");
-    if (!mesh) return;
-    mesh.traverse((node) => {
-      if (!node.isMesh) return;
+    setTimeout(() => {
+      const mesh = this.el.getObject3D("mesh");
+      if (!mesh) return;
+      mesh.traverse((node) => {
+        if (!node.isMesh) return;
 
-      const material = node.material;
+        const material = node.material;
 
-      if (material && material.name.includes("color")) {
-        this.materialToPaint = material;
-        this.initialColor = this.materialToPaint.color.clone();
-        this.initialEmissive = this.materialToPaint.emissive.clone();
+        if (material && material.name.includes("color")) {
+          this.materialToPaint = material;
+          this.initialColor = this.materialToPaint.color.clone();
+          this.initialEmissive = this.materialToPaint.emissive.clone();
+        }
+      });
+
+      if (this.materialToPaint) {
+        this.el.addEventListener("mouseenter", this.onMouseEnter);
+        this.el.addEventListener("mouseleave", this.onMouseLeave);
       }
-    });
-
-    if (this.materialToPaint) {
-      this.el.addEventListener("mouseenter", this.onMouseEnter);
-      this.el.addEventListener("mouseleave", this.onMouseLeave);
-    }
+    }, 0);
   },
 });
 
@@ -899,12 +901,12 @@ class MapController {
               if (!node.isMesh) return;
 
               const { topColor, bottomColor } = node.material.uniforms;
-              
+
               // {r: 0.67, g: 0.93, b: 0.92}
               topColor.value.x = 0.67;
               topColor.value.y = 0.93;
               topColor.value.z = 0.92;
-              
+
               // {r: 0.04, g: 0.38, b: 0.36}
               bottomColor.value.x = 0.04;
               bottomColor.value.y = 0.38;
