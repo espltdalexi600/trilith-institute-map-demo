@@ -173,53 +173,52 @@ const poi = [
 const buildings = [
   {
     id: 1,
-    color: "0.66, 0.53, 0.53",
-    activeColor: "0.47, 0.33, 0.29",
-    activeEmissive: "0.47, 0.33, 0.29",
+    color: {r: 0.66, g: 0.53, b: 0.53},
+    activeColor: {r: 0.47, g: 0.33, b: 0.29},
+    activeEmissive: {r: 0.47, g: 0.33, b: 0.29},
   },
   {
     id: 2,
-    color: "0.66, 0.53, 0.53",
-    activeColor: "0.47, 0.33, 0.29",
-    activeEmissive: "0.47, 0.33, 0.29",
+    color: {r: 0.66, g: 0.53, b: 0.53},
+    activeColor: {r: 0.47, g: 0.33, b: 0.29},
+    activeEmissive: {r: 0.47, g: 0.33, b: 0.29},
   },
-  {
-    id: 3,
-    color: "",
-    activeColor: "",
-    activeEmissive: "",
-  },
-  {
-    id: 4,
-    color: "",
-    activeColor: "",
-    activeEmissive: "",
-  },
-  {
-    id: 5,
-    color: "",
-    activeColor: "",
-    activeEmissive: "",
-  },
-  {
-    id: 6,
-    color: "",
-    activeColor: "",
-    activeEmissive: "",
-  },
-  {
-    id: 7,
-    color: "",
-    activeColor: "",
-    activeEmissive: "",
-  },
+  // {
+  //   id: 3,
+  //   color: "",
+  //   activeColor: "",
+  //   activeEmissive: "",
+  // },
+  // {
+  //   id: 4,
+  //   color: "",
+  //   activeColor: "",
+  //   activeEmissive: "",
+  // },
+  // {
+  //   id: 5,
+  //   color: "",
+  //   activeColor: "",
+  //   activeEmissive: "",
+  // },
+  // {
+  //   id: 6,
+  //   color: "",
+  //   activeColor: "",
+  //   activeEmissive: "",
+  // },
+  // {
+  //   id: 7,
+  //   color: "",
+  //   activeColor: "",
+  //   activeEmissive: "",
+  // },
 ];
 
 // register AFRAME components
 AFRAME.registerComponent("hover-control", {
   schema: {
     relatedPoiIds: { default: [] },
-    color: { default: [0.79, 1, 0] },
     activeColor: { default: [0.79, 1, 0] },
     activeEmissive: { default: [0.28, 0.35, 0.02] },
   },
@@ -600,6 +599,8 @@ class MapController {
         materials["houses 1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
       if (materials["houses 2"])
         materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
+      
+      console.log(event);
 
       if (this._options.debug) {
         const modelFolder = this._materialsFolder.addFolder({
@@ -690,7 +691,7 @@ class MapController {
 					gltf-model="#${this._options.prefix}building-asset-${id}" 
 					hover-control="relatedPoiIds: ${relatedPoiIds
             .map((id) => `${this._options.prefix}poi-${id}`)
-            .join(", ")}; color: ${building?.color}; activeColor: ${
+            .join(", ")}; activeColor: ${
           building?.activceColor
         }; color: ${building?.activeEmissive};"
 				></a-entity>`
