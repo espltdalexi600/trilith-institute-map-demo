@@ -613,7 +613,7 @@ class MapController {
 
         const color = building?.color || { r: 0.66, g: 0.53, b: 0.53 };
 
-        material.color = new THREE.Color(color.r, color.b, color.g);
+        material.color = new THREE.Color(color.r, color.g, color.b);
       }
 
       if (this._options.debug) {
