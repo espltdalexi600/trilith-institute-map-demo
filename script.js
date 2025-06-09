@@ -600,10 +600,10 @@ class MapController {
           materials["asphalt"].color = new THREE.Color(0.04, 0.04, 0.04); // {r: 0.04, g: 0.04, b: 0.04}
         if (materials["ground"])
           materials["ground"].color = new THREE.Color(0.01, 0.01, 0.01); // {r: 0.01, g: 0.01, b: 0.01}
-        if (materials["houses 1"])
-          materials["houses 1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
-        if (materials["houses 2"])
-          materials["houses 2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
+        if (materials["houses_1"])
+          materials["houses_1"].color = new THREE.Color(0.13, 0.34, 0.35); // {r: 0.13, g: 0.34, b: 0.35}
+        if (materials["houses_2"])
+          materials["houses_2"].color = new THREE.Color(0.04, 0.14, 0.15); // {r: 0.04, g: 0.14, b: 0.15}
       } else if (event.target.id.includes("building")) {
         const id = Number(event.target.dataset.id);
         const building = buildings.find((item) => item.id === id);
