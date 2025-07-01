@@ -213,6 +213,24 @@ const buildings = [
     activeColor: { r: 0.88, g: 0.71, b: 0.71 },
     activeEmissive: { r: 0.88, g: 0.71, b: 0.71 },
   },
+  {
+    id: 8,
+    color: { r: 0.66, g: 0.53, b: 0.53 },
+    activeColor: { r: 0.47, g: 0.33, b: 0.29 },
+    activeEmissive: { r: 0.47, g: 0.33, b: 0.29 },
+  },
+  {
+    id: 9,
+    color: { r: 0.66, g: 0.49, b: 0.63 },
+    activeColor: { r: 0.55, g: 0.45, b: 0.54 },
+    activeEmissive: { r: 0.55, g: 0.45, b: 0.54 },
+  },
+  {
+    id: 10,
+    color: { r: 0.76, g: 0.6, b: 0.6 },
+    activeColor: { r: 0.88, g: 0.71, b: 0.71 },
+    activeEmissive: { r: 0.88, g: 0.71, b: 0.71 },
+  },
 ];
 
 // register AFRAME components
