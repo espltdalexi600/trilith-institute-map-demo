@@ -159,28 +159,28 @@ const poi = [
     title: "The Forest School",
     buildingId: 9,
     type: "connect",
-    position: "0 0 0",
+    position: "-42.2 0 -10.9",
   },
   {
     id: 24,
     title: "Barleygarden",
     buildingId: 10,
     type: "connect",
-    position: "0 0 0",
+    position: "-6.6 0 -4.3",
   },
   {
     id: 25,
     title: "Hop City Craft Beer and Wine",
     buildingId: 10,
     type: "connect",
-    position: "0 0 0",
+    position: "-6.1 0 -3.9",
   },
   {
     id: 26,
     title: "Curator",
     buildingId: 10,
     type: "connect",
-    position: "0 0 0",
+    position: "-6.3 0 -3.4",
   },
 ];
 
@@ -625,7 +625,7 @@ class MapController {
         if (materials["green 2"])
           materials["green 2"].color = new THREE.Color(0.09, 0.22, 0.23); // {r: 0.09, g: 0.22, b: 0.23}
         if (materials["green 3"])
-          materials["green 3"].color = new THREE.Color(0.38, 0.69, 0.60); // {r: 0.38, g: 0.69, b: 0.60}
+          materials["green 3"].color = new THREE.Color(0.38, 0.69, 0.6); // {r: 0.38, g: 0.69, b: 0.60}
         if (materials["white"])
           materials["white"].color = new THREE.Color(0.76, 0.74, 0.69);
         if (materials["asphalt"])
