@@ -410,7 +410,7 @@ AFRAME.registerComponent("move-to-target", {
     targetId: { default: "" },
     debug: { default: false },
     target: { default: { x: 2, y: 0, z: 1 } },
-    initialPosition: { default: { x: 2, y: 5, z: 6 } },
+    initialPosition: { default: { x: 2, y: 4.23, z: 2.54 } },
   },
   init() {
     const { targetId } = this.data;
