@@ -409,8 +409,8 @@ AFRAME.registerComponent("move-to-target", {
   schema: {
     targetId: { default: "" },
     debug: { default: false },
-    target: { default: { x: 2, y: 0, z: 1 } },
-    initialPosition: { default: { x: 2, y: 4.23, z: 2.54 } },
+    target: { default: { x: 0, y: 0, z: 0 } },
+    initialPosition: { default: { x: 0, y: 3.8, z: 1.5 } },
   },
   init() {
     const { targetId } = this.data;
