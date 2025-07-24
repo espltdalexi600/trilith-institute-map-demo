@@ -185,9 +185,9 @@ const poi = [
   {
     id: 27,
     title: "Shepperton",
-    buildingId: 11,
+    buildingId: 12,
     type: "connect",
-    position: "-38.1 0 -1.1",
+    position: "-30.3 0 -0.7",
   },
 ];
 
@@ -252,11 +252,17 @@ const buildings = [
     activeColor: { r: 0.88, g: 0.71, b: 0.71 },
     activeEmissive: { r: 0.88, g: 0.71, b: 0.71 },
   },
+  // {
+  //   id: 11,
+  //   color: { r: 0.66, g: 0.53, b: 0.53 },
+  //   activeColor: { r: 0.47, g: 0.33, b: 0.29 },
+  //   activeEmissive: { r: 0.47, g: 0.33, b: 0.29 },
+  // },
   {
-    id: 11,
-    color: { r: 0.66, g: 0.53, b: 0.53 },
-    activeColor: { r: 0.47, g: 0.33, b: 0.29 },
-    activeEmissive: { r: 0.47, g: 0.33, b: 0.29 },
+    id: 12,
+    color: { r: 0.66, g: 0.49, b: 0.63 },
+    activeColor: { r: 0.55, g: 0.45, b: 0.54 },
+    activeEmissive: { r: 0.55, g: 0.45, b: 0.54 },
   },
 ];
 
